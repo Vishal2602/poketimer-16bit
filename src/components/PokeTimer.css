@@ -1,0 +1,140 @@
+.poke-timer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--space-md);
+}
+
+/* Header */
+.poke-timer__header {
+  text-align: center;
+  margin-bottom: var(--space-xs);
+}
+
+.poke-timer__title {
+  font-size: 28px;
+  color: var(--poke-yellow);
+  text-shadow:
+    4px 4px 0 var(--poke-black),
+    -2px -2px 0 var(--poke-red);
+  margin: 0;
+  letter-spacing: 4px;
+}
+
+.poke-timer__subtitle {
+  font-size: 10px;
+  color: var(--poke-cyan);
+  margin: var(--space-xs) 0 0;
+  letter-spacing: 8px;
+  text-shadow: 2px 2px 0 var(--poke-black);
+}
+
+/* Main content */
+.poke-timer__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.poke-timer__presets {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+/* Controls row with companion */
+.poke-timer__controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.poke-timer__controls-frame {
+  flex: 1;
+}
+
+.poke-timer__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.poke-timer__companion-wrapper {
+  flex-shrink: 0;
+}
+
+/* Sound toggle */
+.poke-timer__sound {
+  display: flex;
+  justify-content: center;
+}
+
+/* Keyboard hints */
+.poke-timer__hints {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  font-size: 8px;
+  color: var(--poke-white);
+  opacity: 0.6;
+}
+
+.poke-timer__hint kbd {
+  background: var(--panel-bg);
+  border: 2px solid var(--poke-white);
+  padding: 2px 6px;
+  margin-right: 4px;
+  border-radius: 2px;
+}
+
+/* Flash animation for timer completion */
+.poke-timer--flash {
+  animation: screen-flash 0.8s steps(1);
+}
+
+@keyframes screen-flash {
+  0%, 100% { background: transparent; }
+  10%, 30%, 50%, 70% { background: rgba(244, 244, 244, 0.8); }
+  20%, 40%, 60%, 80% { background: rgba(177, 62, 83, 0.5); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .poke-timer {
+    padding: var(--space-sm);
+  }
+
+  .poke-timer__title {
+    font-size: 20px;
+  }
+
+  .poke-timer__subtitle {
+    font-size: 8px;
+    letter-spacing: 4px;
+  }
+
+  .poke-timer__controls-row {
+    flex-direction: column;
+  }
+
+  .poke-timer__controls {
+    flex-direction: column;
+  }
+
+  .poke-timer__companion-wrapper {
+    order: -1;
+    margin-bottom: var(--space-sm);
+  }
+
+  .poke-timer__hints {
+    flex-direction: column;
+    gap: var(--space-xs);
+    align-items: center;
+  }
+}

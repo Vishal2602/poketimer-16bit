@@ -1,0 +1,125 @@
+/* PokeTimer 16-Bit - Global Styles & CSS Variables */
+
+/* CSS Variables - Pokemon Color Palette */
+:root {
+  /* Core colors */
+  --poke-black: #1a1c2c;
+  --poke-navy: #5d275d;
+  --poke-red: #b13e53;
+  --poke-orange: #ef7d57;
+  --poke-yellow: #ffcd75;
+  --poke-green: #38b764;
+  --poke-cyan: #41a6f6;
+  --poke-blue: #3b5dc9;
+  --poke-white: #f4f4f4;
+  --poke-cream: #ead4aa;
+
+  /* HP Bar colors */
+  --hp-green: #38b764;
+  --hp-yellow: #ffcd75;
+  --hp-orange: #ef7d57;
+  --hp-red: #b13e53;
+
+  /* Background palette */
+  --screen-bg: #1a1c2c;
+  --panel-bg: #262b44;
+  --textbox-bg: #ead4aa;
+  --textbox-border: #3b5dc9;
+
+  /* Spacing (8px grid) */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+}
+
+/* Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Press Start 2P', cursive;
+  background: var(--screen-bg);
+  color: var(--poke-white);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  text-rendering: optimizeSpeed;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+/* Pixel-perfect rendering */
+img,
+svg {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Remove default button styles */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Focus visible for keyboard navigation */
+:focus-visible {
+  outline: 4px solid var(--poke-yellow);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Selection colors */
+::selection {
+  background: var(--poke-blue);
+  color: var(--poke-white);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--poke-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--poke-blue);
+  border: 2px solid var(--poke-black);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--poke-cyan);
+}

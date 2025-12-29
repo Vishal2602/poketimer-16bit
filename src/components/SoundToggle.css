@@ -1,0 +1,45 @@
+.sound-toggle {
+  background: var(--panel-bg);
+  border: 3px solid var(--poke-white);
+  padding: 8px;
+  cursor: pointer;
+  color: var(--poke-white);
+  transition: all 0.1s steps(2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sound-toggle:hover {
+  background: var(--poke-blue);
+  transform: scale(1.1);
+}
+
+.sound-toggle:active {
+  transform: scale(0.95);
+}
+
+.sound-toggle:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--poke-yellow);
+}
+
+.sound-toggle--muted {
+  color: var(--poke-red);
+  border-color: var(--poke-red);
+}
+
+.sound-toggle--muted:hover {
+  background: var(--poke-red);
+  color: var(--poke-white);
+}
+
+.sound-toggle__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sound-toggle__icon svg {
+  image-rendering: pixelated;
+}

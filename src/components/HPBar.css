@@ -1,0 +1,87 @@
+.hp-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.hp-bar__label {
+  font-size: 10px;
+  color: var(--poke-yellow);
+  text-shadow: 2px 2px 0 var(--poke-black);
+  min-width: 24px;
+}
+
+.hp-bar__container {
+  flex: 1;
+  background: var(--poke-black);
+  border: 3px solid var(--poke-white);
+  padding: 3px;
+}
+
+.hp-bar__track {
+  height: 12px;
+  background: var(--poke-black);
+  position: relative;
+  overflow: hidden;
+}
+
+.hp-bar__fill {
+  height: 100%;
+  transition: width 0.3s steps(10);
+  position: relative;
+}
+
+/* HP Color States */
+.hp-bar__fill--high {
+  background: var(--hp-green);
+}
+
+.hp-bar__fill--medium {
+  background: var(--hp-yellow);
+}
+
+.hp-bar__fill--low {
+  background: var(--hp-orange);
+}
+
+.hp-bar__fill--critical {
+  background: var(--hp-red);
+  animation: hp-flash 0.5s steps(2) infinite;
+}
+
+@keyframes hp-flash {
+  50% { opacity: 0.5; }
+}
+
+.hp-bar__fill--animating {
+  /* Subtle shimmer effect while running */
+}
+
+.hp-bar__fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.hp-bar__percent {
+  font-size: 8px;
+  color: var(--poke-white);
+  min-width: 32px;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .hp-bar__label {
+    font-size: 8px;
+  }
+
+  .hp-bar__track {
+    height: 10px;
+  }
+}

@@ -1,0 +1,132 @@
+.menu-button {
+  background: var(--textbox-bg);
+  border: 4px solid var(--poke-black);
+  padding: 12px 24px;
+  padding-left: 32px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  color: var(--poke-black);
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.1s steps(2);
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+.menu-button__arrow {
+  position: absolute;
+  left: 10px;
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.menu-button__arrow::before {
+  content: '\25B6';
+  font-size: 8px;
+}
+
+.menu-button:hover:not(:disabled) {
+  background: var(--poke-yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.3);
+}
+
+.menu-button:hover:not(:disabled) .menu-button__arrow {
+  opacity: 1;
+  animation: arrow-blink 0.4s steps(2) infinite;
+}
+
+@keyframes arrow-blink {
+  50% { opacity: 0.5; }
+}
+
+.menu-button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.menu-button:focus {
+  outline: none;
+  box-shadow:
+    4px 4px 0 rgba(0, 0, 0, 0.3),
+    0 0 0 4px var(--poke-yellow);
+}
+
+.menu-button:focus .menu-button__arrow {
+  opacity: 1;
+}
+
+.menu-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Variants */
+.menu-button--start {
+  background: var(--poke-green);
+  color: var(--poke-white);
+  text-shadow: 2px 2px 0 var(--poke-black);
+}
+
+.menu-button--start:hover:not(:disabled) {
+  background: #4cd97a;
+}
+
+.menu-button--stop {
+  background: var(--poke-red);
+  color: var(--poke-white);
+  text-shadow: 2px 2px 0 var(--poke-black);
+}
+
+.menu-button--stop:hover:not(:disabled) {
+  background: #ff5c6a;
+}
+
+.menu-button--reset {
+  background: var(--poke-blue);
+  color: var(--poke-white);
+  text-shadow: 2px 2px 0 var(--poke-black);
+}
+
+.menu-button--reset:hover:not(:disabled) {
+  background: var(--poke-cyan);
+}
+
+/* Preset button variant */
+.menu-button--preset {
+  padding: 8px 16px;
+  padding-left: 24px;
+  font-size: 10px;
+  background: var(--poke-blue);
+  color: var(--poke-white);
+  text-shadow: 1px 1px 0 var(--poke-black);
+}
+
+.menu-button--preset:hover:not(:disabled) {
+  background: var(--poke-cyan);
+}
+
+.menu-button--preset.active {
+  background: var(--poke-green);
+  box-shadow:
+    inset 0 0 0 2px var(--poke-white),
+    4px 4px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .menu-button {
+    padding: 10px 16px;
+    padding-left: 24px;
+    font-size: 10px;
+  }
+
+  .menu-button--preset {
+    padding: 6px 12px;
+    padding-left: 20px;
+    font-size: 8px;
+  }
+}
